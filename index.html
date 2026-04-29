@@ -16,25 +16,29 @@
 
         <div class="card shadow">
           <div class="card-body">
-            <h3 class="card-title text-center mb-4">Cadastro</h3>
+            <h3 class="text-center mb-4">Cadastro</h3>
 
-            <form>
+            <form id="formCadastro" novalidate>
+              
               <!-- Nome -->
               <div class="mb-3">
-                <label for="nome" class="form-label">Nome</label>
-                <input type="text" class="form-control" id="nome" placeholder="Digite seu nome">
+                <label class="form-label">Nome</label>
+                <input type="text" class="form-control" id="nome" required>
+                <div class="invalid-feedback">Digite seu nome.</div>
               </div>
 
               <!-- Email -->
               <div class="mb-3">
-                <label for="email" class="form-label">E-mail</label>
-                <input type="email" class="form-control" id="email" placeholder="Digite seu e-mail">
+                <label class="form-label">E-mail</label>
+                <input type="email" class="form-control" id="email" required>
+                <div class="invalid-feedback">Digite um e-mail válido.</div>
               </div>
 
               <!-- Telefone -->
               <div class="mb-3">
-                <label for="telefone" class="form-label">Telefone</label>
-                <input type="tel" class="form-control" id="telefone" placeholder="(00) 00000-0000">
+                <label class="form-label">Telefone</label>
+                <input type="tel" class="form-control" id="telefone" required maxlength="15">
+                <div class="invalid-feedback">Digite um telefone válido.</div>
               </div>
 
               <!-- Botão -->
@@ -43,6 +47,7 @@
                   Enviar
                 </button>
               </div>
+
             </form>
 
           </div>
@@ -52,8 +57,39 @@
     </div>
   </div>
 
-  <!-- Bootstrap JS (opcional, mas recomendado) -->
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script Validação + Máscara -->
+  <script>
+    const form = document.getElementById('formCadastro');
+
+    // Validação Bootstrap
+    form.addEventListener('submit', function (event) {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    });
+
+    // Máscara de telefone
+    const telefone = document.getElementById('telefone');
+
+    telefone.addEventListener('input', function () {
+      let value = telefone.value.replace(/\D/g, '');
+
+      if (value.length > 11) value = value.slice(0, 11);
+
+      if (value.length > 6) {
+        telefone.value = `(${value.slice(0,2)}) ${value.slice(2,7)}-${value.slice(7)}`;
+      } else if (value.length > 2) {
+        telefone.value = `(${value.slice(0,2)}) ${value.slice(2)}`;
+      } else {
+        telefone.value = value;
+      }
+    });
+  </script>
 
 </body>
 </html>
